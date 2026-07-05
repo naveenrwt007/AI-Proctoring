@@ -1,262 +1,180 @@
 # 🎓 AI-Proctoring
 
-An **AI-powered Real-Time Edge Proctoring System** that performs on-device exam monitoring using computer vision and deep learning. The system detects suspicious activities such as multiple faces, absence of the candidate, head pose deviations, phone usage, and other potential cheating behaviors while ensuring low latency through edge inference.
+A lightweight **Real-Time Edge AI Proctoring** application built with **React, Vite, JavaScript, MediaPipe, and TensorFlow/OpenCV**. The application performs AI inference directly in the browser to provide fast, privacy-preserving exam monitoring without relying on cloud processing.
 
 ---
 
-# 📌 Features
+# 🚀 Features
 
-- 🎥 Real-time webcam monitoring
-- 👤 Face detection and face tracking
-- 😊 Face recognition / candidate verification
-- 📍 Head pose estimation
-- 👀 Eye gaze monitoring
-- 📱 Mobile phone detection
-- 👥 Multiple person detection
-- 🚫 Candidate absence detection
-- ⚠️ Real-time cheating alerts
-- 📊 Event logging
-- ⚡ Edge AI inference for low latency
-- 🖥️ Cross-platform support
-
----
-
-# 🏗️ System Architecture
-
-```
-Webcam
-   │
-   ▼
-Frame Capture
-   │
-   ▼
-Preprocessing
-   │
-   ▼
-AI Models
-├── Face Detection
-├── Face Recognition
-├── Head Pose Estimation
-├── Eye Tracking
-├── Phone Detection
-└── Person Detection
-   │
-   ▼
-Suspicious Activity Detection
-   │
-   ▼
-Event Logger & Alert System
-```
+- 🎥 Real-time webcam access
+- 👤 Multiple face detection
+- 👀 Gaze tracking
+- ⏱️ 5-second continuous look-away detection
+- 🚨 Real-time alerts
+- ⚡ Edge AI inference (runs in browser)
+- 🔒 Privacy-first (no server-side image processing)
+- 📱 Responsive UI
 
 ---
 
 # 🛠️ Tech Stack
 
-## Programming Language
-
-- Python 3.10+
-
-## Computer Vision
-
-- OpenCV
-
-## Deep Learning
-
-- PyTorch
-- ONNX Runtime
-- Ultralytics YOLO
-
-## Face Analysis
-
+- React
+- Vite
+- JavaScript (ES6+)
 - MediaPipe
-- InsightFace
-- Face Recognition
-
-## Machine Learning
-
-- NumPy
-- SciPy
-
-## User Interface
-
-- Streamlit / Flask (if applicable)
+- HTML5
+- CSS3
 
 ---
 
-# 📂 Project Structure
+# 📁 Project Structure
 
 ```
 AI-Proctoring/
 │
-├── assets/
-├── models/
-├── src/
-│   ├── detection/
-│   ├── recognition/
-│   ├── tracking/
-│   ├── monitoring/
-│   └── utils/
+├── .github/
 │
-├── logs/
-├── config/
-├── requirements.txt
-├── README.md
-└── main.py
+├── dist/
+│   ├── assets/
+│   └── index.html
+│
+├── node_modules/
+│
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
 ```
 
 ---
 
-# 🚀 Installation
+# ⚙️ Installation
 
-## Clone the Repository
+Clone the repository
 
 ```bash
 git clone https://github.com/naveenrwt007/AI-Proctoring.git
+```
+
+Go into the project directory
+
+```bash
 cd AI-Proctoring
 ```
 
-## Create Virtual Environment
-
-### Windows
+Install dependencies
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-### Linux / macOS
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-## Install Dependencies
-
-```bash
-pip install -r requirements.txt
+npm install
 ```
 
 ---
 
 # ▶️ Run the Project
 
-```bash
-python main.py
-```
-
-or
+Start the development server
 
 ```bash
-streamlit run app.py
+npm run dev
 ```
 
-*(Depending on your project structure.)*
+Open your browser and visit
+
+```
+http://localhost:5173
+```
 
 ---
 
-# 📸 Detection Modules
+# 📦 Build for Production
 
-| Module | Description |
-|---------|-------------|
-| Face Detection | Detects candidate face |
-| Face Recognition | Verifies registered candidate |
-| Head Pose | Detects looking away |
-| Eye Tracking | Monitors eye movement |
-| Person Detection | Detects multiple candidates |
-| Phone Detection | Detects mobile devices |
-| Absence Detection | Detects if candidate leaves frame |
-| Alert System | Generates cheating alerts |
+```bash
+npm run build
+```
+
+Preview the production build
+
+```bash
+npm run preview
+```
 
 ---
 
-# ⚙️ Configuration
+# 🧠 AI Detection Modules
 
-Project configurations can be modified from:
-
-```
-config/
-```
-
-Examples:
-
-- Detection confidence
-- Alert thresholds
-- Camera resolution
-- Logging options
-- Model paths
+- ✅ Multiple Face Detection
+- ✅ Gaze Tracking
+- ✅ Continuous Look-Away Detection
+- ✅ Real-Time Alert System
 
 ---
 
-# 📊 Output
+# 📸 How It Works
 
-The system provides:
+1. User grants webcam access.
+2. AI models process each frame locally.
+3. Face landmarks are extracted.
+4. Gaze direction is analyzed.
+5. If multiple faces appear, an alert is triggered.
+6. If the user looks away for more than **5 continuous seconds**, an alert is generated.
 
-- Real-time monitoring
-- Live detection overlays
-- Event logs
-- Suspicious activity reports
-- Detection timestamps
-- Alert notifications
+---
+
+# 🔒 Privacy
+
+This application performs AI inference entirely on the client side.
+
+- No video is uploaded to any server.
+- All processing happens locally in the browser.
+- Designed with privacy and low latency in mind.
 
 ---
 
 # 🎯 Use Cases
 
 - Online Examinations
-- University Assessments
-- Certification Exams
-- Recruitment Tests
-- Remote Interviews
-- Secure Online Learning
-
----
-
-# 🔒 Privacy
-
-This project is designed for responsible AI-assisted proctoring.
-
-- Local (edge) inference wherever possible
-- No unnecessary cloud processing
-- User privacy should always comply with institutional and legal policies
+- Coding Assessments
+- Technical Interviews
+- University Exams
+- Remote Certifications
 
 ---
 
 # 📈 Future Improvements
 
-- Voice activity detection
-- Browser activity monitoring
-- Screen monitoring
-- Liveness detection
-- Anti-spoofing
-- Multi-camera support
-- Cloud dashboard
-- Analytics portal
-- Exam report generation
+- Face Recognition
+- Phone Detection
+- Tab Switching Detection
+- Full Screen Monitoring
+- Voice Activity Detection
+- Exam Reports
+- Anti-Spoofing
+- Liveness Detection
 
 ---
 
 # 🤝 Contributing
 
-Contributions are welcome!
+Contributions are welcome.
 
 1. Fork the repository
-2. Create a feature branch
+2. Create a new branch
 3. Commit your changes
-4. Push the branch
+4. Push your branch
 5. Open a Pull Request
 
 ---
 
 # ⭐ Support
 
-If you found this project useful, consider giving it a ⭐ on GitHub.
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
+If you like this project, please give it a ⭐ on GitHub.
 
 ---
 
@@ -268,15 +186,6 @@ GitHub: https://github.com/naveenrwt007
 
 ---
 
-# 🙌 Acknowledgements
+# 📄 License
 
-Special thanks to the open-source community and the developers of:
-
-- OpenCV
-- PyTorch
-- Ultralytics YOLO
-- MediaPipe
-- InsightFace
-- ONNX Runtime
-
-Their incredible work makes projects like this possible.
+This project is licensed under the MIT License.
